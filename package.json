@@ -1,0 +1,8 @@
+{
+  "name": "berita-wp-style",
+  "version": "1.0.0",
+  "description": "Website berita bergaya WordPress dengan auto-update harian",
+  "scripts": {
+    "update-news": "node scripts/fetch-news.js"
+  }
+}

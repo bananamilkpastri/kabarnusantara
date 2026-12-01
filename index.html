@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KabarNusantara — Portal Berita Nasional &amp; Bisnis Terpercaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="wp-topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span id="current-date">Memuat tanggal...</span>
+        <span class="dot-sep">•</span>
+        <span class="live-indicator"><span class="pulse-dot"></span> <span id="last-updated-badge">Auto-Update Harian</span></span>
+      </div>
+      <div class="topbar-right">
+        <button id="refresh-btn" class="btn-util" title="Perbarui Berita Sekarang">↻ Perbarui</button>
+        <button id="theme-toggle" class="btn-util" title="Ubah Tema">🌙 Gelap</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Masthead Header -->
+  <header class="wp-header">
+    <div class="container masthead-inner">
+      <div class="brand-wrap">
+        <a href="#" class="site-logo" onclick="filterCategory('Semua'); return false;">
+          <span class="logo-mark">KN</span>
+          <div>
+            <span class="site-title">Kabar<span>Nusantara</span></span>
+            <p class="site-tagline">Jurnalisme Digital Independen • Update Otomatis Harian</p>
+          </div>
+        </a>
+      </div>
+      <div class="masthead-actions">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="search-input" placeholder="Cari topik, berita, atau kata kunci..." aria-label="Cari berita" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Navigation -->
+    <nav class="wp-nav" aria-label="Kategori Berita">
+      <div class="container nav-inner">
+        <ul class="nav-menu" id="category-menu">
+          <li><button class="nav-link active" data-category="Semua">Beranda</button></li>
+          <li><button class="nav-link" data-category="Nasional">Nasional</button></li>
+          <li><button class="nav-link" data-category="Ekonomi">Ekonomi &amp; Bisnis</button></li>
+          <li><button class="nav-link" data-category="Teknologi">Teknologi</button></li>
+          <li><button class="nav-link" data-category="Olahraga">Olahraga</button></li>
+          <li><button class="nav-link" data-category="Hiburan">Hiburan</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Breaking News Bar -->
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-label">TERKINI</span>
+      <div class="breaking-track">
+        <span id="breaking-text">Memuat berita utama hari ini...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container wp-main">
+    <!-- Hero Magazine Grid -->
+    <section class="hero-section" id="hero-section"></section>
+
+    <!-- 2-Column Editorial Layout -->
+    <div class="content-layout">
+      <section class="primary-content">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-accent"></span>
+            <h2 class="section-title" id="section-heading">Berita Terbaru</h2>
+          </div>
+          <span class="article-count" id="article-count">0 artikel</span>
+        </div>
+        <div class="news-grid" id="news-grid">
+          <div class="loading-state">Memuat berita terbaru...</div>
+        </div>
+      </section>
+
+      <!-- Professional WordPress Sidebar -->
+      <aside class="wp-sidebar">
+        <div class="widget">
+          <h3 class="widget-title">Terpopuler Hari Ini</h3>
+          <ol class="popular-list" id="popular-list"></ol>
+        </div>
+
+        <div class="widget">
+          <h3 class="widget-title">Jelajahi Kategori</h3>
+          <ul class="category-list" id="sidebar-categories"></ul>
+        </div>
+
+        <div class="widget widget-newsletter">
+          <h3 class="widget-title">Berlangganan Berita</h3>
+          <p>Dapatkan ringkasan berita pilihan langsung setiap pagi.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Terima kasih telah berlangganan KabarNusantara!');">
+            <input type="email" placeholder="Email Anda..." required />
+            <button type="submit">Daftar</button>
+          </form>
+        </div>
+
+        <div class="widget widget-info">
+          <h3 class="widget-title">Status Sinkronisasi</h3>
+          <p>Berita diperbarui otomatis setiap hari melalui <strong>RSS Feed</strong> &amp; <strong>GitHub Actions</strong>.</p>
+          <p class="small-meta" id="sync-status">Terakhir sinkronisasi: -</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Article Reader Modal (WordPress Quick View) -->
+  <div id="article-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button id="modal-close" class="modal-close" aria-label="Tutup">&times;</button>
+      <img id="modal-img" src="" alt="" class="modal-img" />
+      <div class="modal-body">
+        <span id="modal-cat" class="cat-badge"></span>
+        <h2 id="modal-title" class="modal-title"></h2>
+        <p id="modal-meta" class="news-meta"></p>
+        <p id="modal-excerpt" class="modal-excerpt"></p>
+        <div class="modal-actions">
+          <a id="modal-link" href="#" target="_blank" rel="noopener" class="btn-primary">Baca Artikel Lengkap di Sumber Asli ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="wp-footer">
+    <div class="container footer-widgets">
+      <div class="footer-col">
+        <h4>KabarNusantara</h4>
+        <p>Portal berita bergaya WordPress profesional yang menyajikan informasi terkini dari berbagai sumber terpercaya di Indonesia secara otomatis setiap hari.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Rubrik Utama</h4>
+        <ul>
+          <li><a href="#" onclick="filterCategory('Nasional'); return false;">Nasional</a></li>
+          <li><a href="#" onclick="filterCategory('Ekonomi'); return false;">Ekonomi &amp; Bisnis</a></li>
+          <li><a href="#" onclick="filterCategory('Teknologi'); return false;">Teknologi</a></li>
+          <li><a href="#" onclick="filterCategory('Olahraga'); return false;">Olahraga</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informasi</h4>
+        <p>Konten berita dihimpun secara otomatis dari RSS resmi Antara News.</p>
+        <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="btn-top">↑ Kembali ke Atas</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; <span id="year-now">2026</span> KabarNusantara. Hak Cipta Dilindungi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
